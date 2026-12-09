@@ -700,6 +700,22 @@
             <div class="field"><label for="g6-meal">Dinner</label><select id="g6-meal" name="guest_6_dinner" data-req><option value="" disabled selected>Choose dinner</option><option>Filet</option><option>Chicken</option><option>Salmon</option><option>Vegetarian</option></select></div>
           </div>
         </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-shuttle">Shuttle from The Blake?</label>
+            <select id="f-shuttle" name="shuttle">
+              <option value="" disabled selected>Choose one</option>
+              <option>Yes, round trip</option>
+              <option>Yes, to the venue only</option>
+              <option>Yes, back to The Blake only</option>
+              <option>No, we'll get there on our own</option>
+            </select>
+          </div>
+          <div class="field" id="seatsField">
+            <label for="f-seats">How many riding?</label>
+            <select id="f-seats" name="shuttle_seats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </div>
+        </div>
         <div class="field"><label for="f-diet">Allergies or dietary needs</label><input id="f-diet" type="text" name="dietary" placeholder="Anything we should tell the kitchen?"></div>
       </div>
 
@@ -775,7 +791,7 @@ tick(); setInterval(tick, 30000);
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ---------- RSVP (Netlify Forms) ---------- */
+/* ---------- RSVP ---------- */
 const form = document.getElementById('rsvpForm');
 const attendingFields = document.getElementById('attendingFields');
 const countSel = document.getElementById('f-count');
@@ -789,14 +805,25 @@ function syncGuests(){
     row.querySelectorAll('[data-req]').forEach(f => { f.disabled = !on; f.required = on; });
   });
   form.querySelectorAll('#attendingFields > .row select, #f-diet').forEach(f => f.disabled = !!declining);
+  // Shuttle: required when attending; seat count shown only if riding, capped at party size
+  const sh = document.getElementById('f-shuttle'), seats = document.getElementById('f-seats');
+  sh.required = !declining;
+  const riding = sh.value && !sh.value.startsWith('No');
+  document.getElementById('seatsField').style.visibility = riding ? '' : 'hidden';
+  seats.disabled = !!declining || !riding;
+  [...seats.options].forEach(o => { o.hidden = +o.value > n; });
+  if (+seats.value > n || !seats.dataset.touched) seats.value = String(n);
 }
+document.getElementById('f-shuttle').addEventListener('change', syncGuests);
+document.getElementById('f-seats').addEventListener('change', e => { e.target.dataset.touched = '1'; });
 form.querySelectorAll('input[name=attending]').forEach(r => r.addEventListener('change', syncGuests));
 countSel.addEventListener('change', syncGuests);
 syncGuests();
 /* RSVP -> Google Form (owned by thebeachgerritys@gmail.com; responses land in the "Kevin & Jackie RSVPs" sheet) */
 const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc4-bRndBgn81KlMr8XWs-8sJO5JGz5lv40cfaKT-yn4nJa5w/formResponse';
 const GF = { name:'entry.1123076959', email:'entry.186786157', attending:'entry.789260265', guests:'entry.45635280',
-             welcome:'entry.351362354', party:'entry.1092051243', dietary:'entry.1324656092', message:'entry.989314418' };
+             welcome:'entry.351362354', party:'entry.1092051243', dietary:'entry.1324656092', message:'entry.989314418',
+             shuttle:'entry.1157073629', seats:'entry.1164673279' };
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const msg = document.getElementById('formMsg');
@@ -812,7 +839,9 @@ form.addEventListener('submit', async e => {
   const body = new URLSearchParams({
     [GF.name]: d.get('name')||'', [GF.email]: d.get('email')||'', [GF.attending]: d.get('attending')||'',
     [GF.guests]: declining ? '0' : String(n), [GF.welcome]: declining ? '' : (d.get('welcome_cocktails')||''),
-    [GF.party]: party.join('; '), [GF.dietary]: declining ? '' : (d.get('dietary')||''), [GF.message]: d.get('message')||''
+    [GF.party]: party.join('; '),
+    [GF.shuttle]: declining ? '' : (d.get('shuttle')||''),
+    [GF.seats]: (declining || !d.get('shuttle') || d.get('shuttle').startsWith('No')) ? '0' : (d.get('shuttle_seats')||String(n)), [GF.dietary]: declining ? '' : (d.get('dietary')||''), [GF.message]: d.get('message')||''
   });
   msg.textContent = 'Sending…';
   try {
