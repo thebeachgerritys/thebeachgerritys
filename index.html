@@ -295,6 +295,8 @@
   .stores h4{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--green-2);margin-bottom:14px}
   .stores .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .stores .store{border:1px dashed var(--line);padding:14px 22px;font-size:17px;color:var(--muted);min-width:220px}
+  .stores .store-link{border:1px solid var(--green);color:var(--green);font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:16px 28px;background:var(--cream);transition:all .2s}
+  .stores .store-link:hover{background:var(--green);color:var(--cream)}
   @media (max-width:860px){.gifts{grid-template-columns:1fr}.gift-note{font-size:18.5px}}
 </style>
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('jk-ok')!=='1')d.classList.add('locked')}catch(e){d.classList.add('locked')}})();</script>
@@ -487,14 +489,14 @@
       <div class="hotel-body">
         <div class="eyebrow">Room Block · New Haven</div>
         <h3>The Blake Hotel</h3>
-        <p>We're holding a block of rooms for our guests at The Blake in downtown New Haven. Wedding shuttles leave from here. Booking details are coming soon.</p>
+        <p>We're holding a block of rooms for our guests at The Blake in downtown New Haven. Wedding shuttles leave from here.</p>
         <dl>
           <dt>Address</dt><dd><a href="https://maps.google.com/?q=The+Blake+Hotel+9+High+St+New+Haven+CT" target="_blank" rel="noopener">9 High Street, New Haven, CT</a></dd>
-          <dt>Rate</dt><dd><span class="tbd">Coming soon</span></dd>
-          <dt>Book by</dt><dd><span class="tbd">Coming soon</span></dd>
-          <dt>How to book</dt><dd><span class="tbd">Coming soon</span></dd>
+          <dt>Rate</dt><dd>$239</dd>
+          <dt>Book by</dt><dd>January 4, 2027</dd>
+          <dt>How to book</dt><dd>Use the button below, or call the front desk at <a href="tel:+12033905352">(203) 390-5352</a> or email <a href="mailto:info@theblakenewhaven.com">info@theblakenewhaven.com</a> and mention the Gerrity-Zoppina Wedding.</dd>
         </dl>
-        <a class="btn solid" href="#" aria-disabled="true">Booking link coming soon</a>
+        <a class="btn solid" href="https://www.bookonthenet.net/east/premium/eresmain.aspx?id=c1VhKjQ4O1wamPrUnV4cTdOMeP9OeXZ70DSIo4rai%2fk%3d&amp;arrival_date=2027-01-29&amp;stay_nights=2&amp;promo_code=GerrityZoppinaWed" target="_blank" rel="noopener">Book Now for Gerrity-Zoppina Wedding</a>
       </div>
     </div>
   </div>
@@ -509,7 +511,7 @@
       <div class="card reveal">
         <div class="meta">Eat · Wooster Street</div>
         <h4>New Haven Apizza</h4>
-        <p>The city's coal-fired, thin-crust pizza is the reason people drive here. Frank Pepe's (get the white clam pie), Sally's Apizza and Modern Apizza are the classics. Expect a line.</p>
+        <p>The city's coal-fired, thin-crust pizza is the reason people drive here. Frank Pepe's (get the white clam pie), Sally's Apizza (Kevin's favorite) and Modern Apizza are the classics. Expect a line.</p>
       </div>
       <div class="card reveal">
         <div class="meta">Art · Steps from The Blake</div>
@@ -613,10 +615,9 @@
       </div>
     </div>
     <div class="stores reveal">
-      <h4>Store registries</h4>
+      <h4>Also registered at</h4>
       <div class="row">
-        <div class="store"><span class="tbd">Coming soon</span></div>
-        <div class="store"><span class="tbd">Coming soon</span></div>
+        <a class="store store-link" href="https://www.crateandbarrel.com/gift-registry/jacalyn-zoppina-and-kevin-gerrity/r7678868" target="_blank" rel="noopener">Crate &amp; Barrel &rarr;</a>
       </div>
     </div>
   </div>
@@ -632,7 +633,7 @@
       <details><summary>Can I bring a guest?</summary><p>Please check your invitation. It will note whether a plus-one is included.</p></details>
       <details><summary>Are kids welcome?</summary><p>Our wedding is adults only, with one important exception: Kevin's six nephews have a critical role to play and will be there in full force.</p></details>
       <details><summary>Is there transportation from the hotel?</summary><p>Yes. Shuttles will run to and from the wedding for guests staying at The Blake. We'll post times here once they're set.</p></details>
-      <details><summary>Where are you registered?</summary><p>We've set up a honeymoon and future adventures fund through Venmo, Zelle, or check. You'll find the details in our <a href="#registry">Registry</a> section. Store registries are coming soon.</p></details>
+      <details><summary>Where are you registered?</summary><p>We've set up a honeymoon and future adventures fund through Venmo, Zelle, or check. You'll find the details in our <a href="#registry">Registry</a> section. We're also registered at <a href="https://www.crateandbarrel.com/gift-registry/jacalyn-zoppina-and-kevin-gerrity/r7678868" target="_blank" rel="noopener">Crate &amp; Barrel</a>.</p></details>
       <details><summary>What if it snows?</summary><p>We'll post any weather updates right here, so check back the week of the wedding.</p></details>
     </div>
   </div>
@@ -643,7 +644,7 @@
   <div class="frond ghost br" style="bottom:-4%;left:0;width:min(95vw,760px);transform:scaleX(-1)" aria-hidden="true"><img class="fr-shadow" src="images/frond-br.webp" alt=""></div>
   <div class="wrap">
     <div class="section-head reveal"><span class="script">kindly</span><h2>RSVP</h2></div>
-    <p class="rsvp-intro reveal">Please reply by <span class="tbd">Date coming soon</span>.</p>
+    <p class="rsvp-intro reveal">Please reply by Thursday, January 14.</p>
 
     <form class="rsvp-form reveal" name="rsvp" id="rsvpForm">
       <p class="hidden-field"><label>Leave blank <input name="bot-field"></label></p>
@@ -719,7 +720,7 @@
   <div class="palm-mark" data-palm style="color:#E7D3D4"></div>
   <div class="script">see you in Derby</div>
   <div class="names">Jackie &amp; Kevin · 01.30.27</div>
-  <p class="contact">Questions? Email <a href="mailto:thebeachgerritys@gmail.com">thebeachgerritys@gmail.com</a> or text Jackie or Kevin.<br>On the day of, reach Kaylie at <a href="tel:+16096678047">(609) 667-8047</a>.</p>
+  <p class="contact">Questions? Email <a href="mailto:thebeachgerritys@gmail.com">thebeachgerritys@gmail.com</a> or text Jackie or Kevin.<br>On the day of, reach Kaylie at <a href="tel:+16096678047">(609) 667-8047</a> or Brendan at <a href="tel:+18608034620">(860) 803-4620</a>.</p>
   <small>#thebeachgerritys</small>
 </footer>
 
