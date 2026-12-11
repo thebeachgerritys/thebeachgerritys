@@ -298,6 +298,19 @@
   .stores .store-link{border:1px solid var(--green);color:var(--green);font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:16px 28px;background:var(--cream);transition:all .2s}
   .stores .store-link:hover{background:var(--green);color:var(--cream)}
   @media (max-width:860px){.gifts{grid-template-columns:1fr}.gift-note{font-size:18.5px}}
+  /* ---------- Phones: keep corner fronds clear of the palm-tree mark ---------- */
+  @media (max-width:600px){
+    #gate .frond.tl:not(.ghost),.hero .frond.tl:not(.ghost){width:min(42vw,240px)!important;top:-10px!important;left:-14px!important}
+    #gate .frond.br:not(.ghost){width:min(58vw,320px)!important}
+    .hero .frond.br:not(.ghost){width:min(56vw,320px)!important}
+    #gate{padding-top:72px}
+  }
+  @media (max-width:600px) and (max-height:700px){
+    #gate .frond.tl:not(.ghost){width:min(36vw,200px)!important}
+    #gate .frond.br:not(.ghost){width:min(46vw,260px)!important}
+    #gate{padding-top:56px}
+    .gate-card .palm-mark{margin-bottom:16px}
+  }
 </style>
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('jk-ok')!=='1')d.classList.add('locked')}catch(e){d.classList.add('locked')}})();</script>
 </head>
